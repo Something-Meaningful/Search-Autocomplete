@@ -1,0 +1,17 @@
+main {
+  max-width: 30rem;
+  margin: 20vh auto 0;
+  padding: 1.5rem;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 1rem 1rem 1rem 3rem;
+  background: white url('/search.svg') no-repeat 1rem center / 1.25rem;
+  border: 1px solid #bcc3da;
+  border-radius: 0.75rem;
+  font: inherit;
+  outline-color: #4f46e5;
+}
