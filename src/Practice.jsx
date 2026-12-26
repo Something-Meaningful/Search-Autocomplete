@@ -1,6 +1,31 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 export default function Practice() {
+  const [data, setdata] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchData() {
+      try {
+        const response = await fetch("https://dummyjson.com/products");
+
+        if (!response.ok) {
+          throw new Error("HTTP error", response.status);
+        }
+
+        const result = await response.json();
+        setdata(result.products);
+      } catch (error) {
+        setError(error.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchData();
+  }, []);
+
   const fruits = ["Apple", "Banana", "Mango", "Orange"];
   const [filteredFruits, setFilteredFruits] = useState(fruits);
 
@@ -21,6 +46,18 @@ export default function Practice() {
   return (
     <div>
       Practice
+      <div>
+        {error && <h3>{error}</h3>}
+        {loading ? (
+          <h3>...Loading</h3>
+        ) : (
+          <ul>
+            {data.map((item) => (
+              <li key={item.id}>{item.title}</li>
+            ))}
+          </ul>
+        )}
+      </div>
       <label>
         <input type="text" onChange={onChangeHandle} />
         Search
