@@ -6,6 +6,7 @@ import AssignTwo from "./AssignTwo";
 import TaskDash from "./TaskDash";
 import Mock4 from "./Mock4";
 import Mock5 from "./Mock5";
+import Practice from "./Practice";
 
 export default function App() {
   return (
@@ -16,7 +17,8 @@ export default function App() {
       {/* <AssignTwo /> */}
       {/* <TaskDash /> */}
       {/* <Mock4 /> */}
-      <Mock5 />
+      {/* <Mock5 /> */}
+      <Practice />
     </div>
   );
 }
